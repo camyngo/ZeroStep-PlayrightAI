@@ -1,0 +1,26 @@
+{
+  "name": "zerostep-playrightai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/camyngo/ZeroStep-PlayrightAI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/camyngo/ZeroStep-PlayrightAI/issues"
+  },
+  "homepage": "https://github.com/camyngo/ZeroStep-PlayrightAI#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@zerostep/playwright": "^0.1.5"
+  }
+}
