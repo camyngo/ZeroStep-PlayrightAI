@@ -1,19 +1,27 @@
-import { test, expect } from '@playwright/test';
+const { test, expect } = require('@playwright/test');
+const { ai } = require('@zerostep/playwright');
 
-test('test offers page', async ({ page }) => {
-  // Navigate to the offers page
+test('AI Test offers page', async ({ page }, testInfo) => {
+  // Debug: should print "function"
+  console.log('testInfo.step type:', typeof testInfo.step);
+
   await page.goto('https://rahulshettyacademy.com/seleniumPractise/#/offers');
 
-  // Wait for the page to load
-  await page.waitForLoadState('networkidle');
+  const disCountPrice = await ai(
+    "What is the discount price of 'Tomato' on this page?",
+    { page, test } // ✅ MUST be testInfo
+  );
+  expect(disCountPrice).toBe('26');
 
-  // Check if the page title contains 'Offers'
-  await expect(page).toHaveTitle(/Offers/);
+  const price = await ai(
+    "What is the price of 'Tomato' on this page?",
+    { page, test}
+  );
+  expect(price).toBe('37');
 
-  // Check if there's a table or list of offers
-  const offersTable = page.locator('table');
-  await expect(offersTable).toBeVisible();
-
-  // You can add more specific tests here based on the page content
-  // For example, check for specific elements, search functionality, etc.
+  const diff = await ai(
+    "What is the value difference between the price and discount price of 'Tomato' on this page?",
+    { page, test}
+  );
+  expect(diff).toBe('11');
 });
